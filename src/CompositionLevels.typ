@@ -48,10 +48,10 @@ organization between communities. What is the effect of this new level of organi
    the fitness of the orgaism. #note("Provide the general rule here instead of the example.")
 
 The invention of rail transportation decreased the time and cost of trade. This allowed the mass
-production of commodities at factories. This reduced the cost of products, but at the same time
-local communities were now dependent on external modes of production. They had to adapt, to
-specialize on commodities that were needed elsewhere. They had to abandon their way of life , now
-dependent on processes that were out of their control.
+production of commodities at factories which reduced their cost, but at the same time local
+communities were now dependent on external modes of production. They had to adapt, to specialize on
+commodities that were needed elsewhere. They had to abandon their way of life , now dependent on
+processes that were out of their control.
 
 The invention of the car enabled a faster method of transportation that could traverse greater
 distances. This allowed villages to have greater populations and expand geographically. That meant
@@ -72,8 +72,8 @@ not be necessary without the antagonism for global influence between the USA and
 As we saw, higher levels of organization can both empower and constrain lower levels of
 organization. It is for this reason that we cannot ignore their structure. Imagine what would happen
 if we only cared about the structure of our local community. We would believe that we have removed
-any power relations between its members but at the same time, we would be subverted by the power
-relations of the higher structure.
+all power relations between its members but at the same time, it would be subverted by the power
+relations of the society it belongs to.
 
 For this not to happen, we need to construct democratic processes that guide the evolution of the
 higher structure. We need to have democratic processes on things that are not local, that span
@@ -81,7 +81,7 @@ geographically and contain a great number of people. The social process of theor
 development with the help of scientists will be the same here (as discussed in the previous
 chapter), only at a greater scale.
 
-I have seen people ignore this problem out of fear of creating centralized structures of
+Some object to this solution out of fear of creating centralized structures of
 governance. It is important to note that the luck of democratic governance does not mean the absence
 of control. Capitalism is inherently decentralized. Different actors make economic decisions
 independently. But that does not stop it from eventually centralizing economic and social power,
@@ -90,15 +90,15 @@ from a specific entity, it can be emergent.
 
 === Bottom-up vs Top-down evolution
 
-Another argument I have heard is about the way new levels of organization emerge. The bottom-up
-approach supports the belief that local communities will evolve independently and eventually their
-structure will allow some form of cooperation that would create a new level of organization. In
-fact, this is how natural selection acts on the organisms. Natural selection acts on the cells
-independently, their fitness chooses the mutations and any higher level of organization happens out
-of mere luck. The individual fitness of the cell cannot select mutations that create a new form of
-organization, because at the moment, they are not beneficial to the cell.
+Another cause of disagreement is the way new levels of organization emerge. The bottom-up approach
+supports the belief that local communities will evolve independently and eventually their structure
+will allow some form of cooperation that would create a new level of organization. In fact, this is
+how natural selection acts on the organisms. Natural selection acts on the cells independently,
+their fitness chooses the mutations and any mutation that permits a higher level of organization
+happens out of mere luck. The fitness of the individual cell cannot select mutations that create a
+new form of organization, because at the moment, they are not beneficial to the cell.
 
-Human beings are intelligent, thus they can anticipate specific outcomes, they can select
+Human beings are intelligent, thus they can anticipate specific outcomes, thus they can select
 certain forms of communal evolution that would allow a new level of organization. Bu doing this, we
 then allow the new level of organization to affect the evolution of the lower levels, we change
 their evolutionary paths.
@@ -115,4 +115,6 @@ that it would be beneficial.
 #note[Reference Lewontin and the organism as the unit of organization that determines
  what is relevant.]
 
+#note("Discuss about lithification and variation as a method of failure and experimentation")
+#note("DIscuss about revolution vs economic change.")
 #note[Cost of democracy Energy entropy]

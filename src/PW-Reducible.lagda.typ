@@ -64,6 +64,9 @@ msg-reducible b &p
 PSet-PSet-reducible : <PSet> 𝓥 𝓦 𝓣 → <PSet> 𝓥' 𝓦' 𝓣' → _
 PSet-PSet-reducible pa pb = (&a : Σ pa) → &PSet-PSet-reducible < < &a > > pb
 
+_⊑&_ : <&PSet> 𝓥 𝓦 → <&PSet> 𝓥' 𝓦' → 𝓤ω 
+pa ⊑& pb = ∀{𝓥' 𝓦'} → (ctx : <&PSet> 𝓥' 𝓦') → &PSet-reducible pb ctx → &PSet-reducible pa ctx
+
 _⊑_ : <PSet> 𝓥 𝓦 𝓣 → <PSet> 𝓥' 𝓦' 𝓣' → 𝓤ω 
 pa ⊑ pb = ∀{𝓥' 𝓦' 𝓣'} → (ctx : <PSet> 𝓥' 𝓦' 𝓣') → PSet-PSet-reducible pb ctx → PSet-PSet-reducible pa ctx
 
@@ -74,16 +77,15 @@ _≼&_ : <&PSet> 𝓥 𝓦 → <&PSet> 𝓥' 𝓦' → _
 _≼_ : <PSet> 𝓥 𝓦 𝓣 → <PSet> 𝓥' 𝓦' 𝓣' → _
 a ≼ b = (&a : Σ a) → Σ &b ꞉ Σ b  , < < &a > > ≼& < < &b > >
 
--- TODO find a nice name for this.
-bf : ∀{𝓥'' 𝓦''} → (&a : <&PSet> 𝓥 𝓦) → (&b : <&PSet> 𝓥' 𝓦') → (&c : <&PSet> 𝓥'' 𝓦'') → &a ≼& &b → &PSet-reducible &b &c → &PSet-reducible &a &c
-bf &a &b &c (meq , aeq) (inl (mb , &pr→)) = let (ma , c) = meq mb in inl (ma , (λ m abs → &pr→ m (c m abs)))
-bf &a &b &c (meq , aeq) (inr (mc , ←&pr)) = inr (mc , λ m cbs → let (bsb , rd) = ←&pr m cbs in aeq bsb m rd)
+≼&→⊑& : (&a : <&PSet> 𝓥 𝓦) → (&b : <&PSet> 𝓥' 𝓦') → &a ≼& &b → &a ⊑& &b
+≼&→⊑& &a &b (meq , aeq) &c (inl (mb , &pr→)) = let (ma , c) = meq mb in inl (ma , (λ m abs → &pr→ m (c m abs)))
+≼&→⊑& &a &b (meq , aeq) &c (inr (mc , ←&pr)) = inr (mc , λ m cbs → let (bsb , rd) = ←&pr m cbs in aeq bsb m rd)
 
 ≼→⊑ : (a : <PSet> 𝓥 𝓦 𝓣) → (b : <PSet> 𝓥' 𝓦' 𝓣') → a ≼ b → a ⊑ b
 ≼→⊑ a b leq ctx ppr &a &c
  = let (&b , &a≼&b) = leq &a
        prbc = ppr &b &c
-   in bf < < &a > >  < < &b > > < < &c > > &a≼&b prbc
+   in ≼&→⊑& < < &a > >  < < &b > > &a≼&b < < &c > > prbc
 
 
 _ᶜ : BSet 𝓥 × 𝟚 → BSet 𝓥 × 𝟚
@@ -107,7 +109,6 @@ a→←a a &v = Σ &a ꞉ Σ a , < &v > ⇔ₚ a→←a-& < < &a > >
 Fun : <PSet> 𝓥 𝓦 𝓣 → _ ̇
 Fun {𝓥 = 𝓥} {𝓦 = 𝓦} a
  = (&a : Σ a) → Σ < < &a > >
-
 
 F⇒&P : {a : <PSet> 𝓥 (𝓤 ⊔ 𝓥 ⁺) (𝓤 ⁺ ⊔ 𝓥 ⁺⁺)} → Fun a
        → <&PSet> 𝓥 (𝓤 ⁺ ⊔ 𝓥 ⁺⁺)

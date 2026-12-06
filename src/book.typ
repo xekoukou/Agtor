@@ -28,5 +28,10 @@ book: false,
 #include "TheoryAndPractice.typ"
 #include "InformalModel.typ"
 #include "CompositionLevels.typ"
+#include "DemocracyCost.typ"
+#include "Variation.typ"
+#include "Revolution.typ"
+
+#show: appendix
 
 #bibliography("bibliography.bib")
