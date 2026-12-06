@@ -12,18 +12,24 @@ book: false,
 #show: init-color-my-agda
 #import "@preview/ilm:3.0.0": *
 
-#set text(lang: "en", font: "mononoki" , style: "normal", weight: "regular")
 
 #show: ilm.with(
-  title: [A good title],
+  title: text(fill: olive)[Ryaki],
   authors: "Αποστόλης Ξεκουκουλωτάκης" ,
-  date: datetime.today()
+  date: none
 )
+
+#show raw: set text(font: "mononoki")
+#show raw.where(block: true): set text(size: 1em)
+#show figure: set text(size: 0.7em)
+
+#set heading(numbering: "I.1.a")
 
 #cover-page()
 
 #outline()
 
+= Theory
 #include "Introduction.typ"
 #include "TheoryAndPractice.typ"
 #include "InformalModel.typ"
@@ -31,6 +37,10 @@ book: false,
 #include "DemocracyCost.typ"
 #include "Variation.typ"
 #include "Revolution.typ"
+
+= Specification Language
+#include "Preface.typ"
+#include "StaticInterface.lagda.typ"
 
 #show: appendix
 

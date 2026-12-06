@@ -1,6 +1,6 @@
 #import "common.typ" : *
 
-= Composition and Levels of Organization
+== Composition and Levels of Organization
 
 Our previous inquiry into the model of application development abstracted away the environment. Our
 focus was small communities or groups with a common interest, that were local, situated. But if we
@@ -108,13 +108,5 @@ planning is natural. It is what intelligent species do. That does not mean that 
 fail, only that it is better than depending on luck to perform a change you want. Planning does not
 mean to avoid testing, in fact we need to test our ideas as soon as possible. Planning means to
 perform a change that would not happen naturally, because our understading of the world informs us
-that it would be beneficial.
-
-
-
-#note[Reference Lewontin and the organism as the unit of organization that determines
+that it would be beneficial. #note[Reference Lewontin and the organism as the unit of organization that determines
  what is relevant.]
-
-#note("Discuss about lithification and variation as a method of failure and experimentation")
-#note("DIscuss about revolution vs economic change.")
-#note[Cost of democracy Energy entropy]

@@ -1,7 +1,7 @@
 #import "common.typ" : *
 
 
-= Designed to fail - Experimentation and Variation
+== Designed to fail - Experimentation and Variation
 
 *TODO*: #emph([
 
@@ -10,3 +10,5 @@ There are multiple things to discuss here. One thing that should not be omitted 
 Moreover, this increases the speed of progress.
 
 ])
+
+#note([Discuss about lithification])

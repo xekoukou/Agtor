@@ -1,7 +1,7 @@
 #import "common.typ" : *
 
 
-= Revolution and Dual Power
+== Revolution and Dual Power
 
 *TODO*: #emph([
 

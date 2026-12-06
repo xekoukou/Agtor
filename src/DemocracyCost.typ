@@ -1,6 +1,6 @@
 #import "common.typ" : *
 
-= The material cost of Democracy
+== The material cost of Democracy
 
 *TODO* : #emph([
 

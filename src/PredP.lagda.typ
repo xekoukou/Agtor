@@ -3,31 +3,9 @@
 
 #show: init-color-my-agda
 
-#set document(
-  title: [Predicates]
-)
+= Predicates
 
-#title()
 
-= Definition
-
-#let i = 1
-#emph[ #i ]
-#set text(lang: "de")
-#context text.lang
-#set heading(numbering: "1.a)")
-#let dear = [= Dear]
-#dear.fields()
-#dear
-#dear.fields()
-
-#let task(body, critical: false) = {
-  set text(red) if critical
-  body
-}
-
-#task(critical: true)[Food today?]
-#task(critical: false)[Work deadline]
 /*
 ```agda
 {-# OPTIONS --safe --without-K --exact-split #-}
@@ -37,9 +15,6 @@ open import MLTT.Spartan
 module PredP where
 ```
 */
-#show emph: it => {
- text(fill: blue , style: "italic" , it.body)
-}
 
 A predicate defines a property that a term of a specific type _A_ must have.
 
