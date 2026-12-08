@@ -1,6 +1,6 @@
 #import "common.typ" : *
 
-== Composition and Levels of Organization
+== Composition and Levels of Organization <compLev>
 
 Our previous inquiry into the model of application development abstracted away the environment. Our
 focus was small communities or groups with a common interest, that were local, situated. But if we
@@ -67,7 +67,7 @@ Going to the moon was a huge engineering fit that would not have been possible w
 accumulation of huge amount of resources and the coordination of a great number of people. It would
 not be necessary without the antagonism for global influence between the USA and USSR.
 
-== Traversing the levels of organization
+=== Traversing the levels of organization
 
 As we saw, higher levels of organization can both empower and constrain lower levels of
 organization. It is for this reason that we cannot ignore their structure. Imagine what would happen
@@ -88,7 +88,7 @@ independently. But that does not stop it from eventually centralizing economic a
 alienating the majority of people from their work. Power and Control does not have to be performed
 from a specific entity, it can be emergent.
 
-=== Bottom-up vs Top-down evolution
+==== Bottom-up vs Top-down evolution
 
 Another cause of disagreement is the way new levels of organization emerge. The bottom-up approach
 supports the belief that local communities will evolve independently and eventually their structure
