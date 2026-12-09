@@ -19,8 +19,8 @@ book: false,
   date: none
 )
 
-#show raw: set text(font: "mononoki")
-#show raw.where(block: true): set text(size: 1em)
+#show raw: set text(font: "DejaVu Sans Mono")
+#show raw.where(block: true): set text(size: 0.9em)
 #show figure: set text(size: 0.7em)
 
 #set heading(numbering: "I.1.a")
@@ -44,4 +44,5 @@ book: false,
 
 #show: appendix
 
+#list-of-figures()
 #bibliography("bibliography.bib")

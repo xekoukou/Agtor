@@ -4,9 +4,9 @@
 ```agda
 {-# OPTIONS --without-K --exact-split #-}
 
-open import MLTT.Spartan
+open import MLTT.Spartan renaming (𝟚 to Msg-or-Actor ; ₀ to ₘ ; ₁ to ₐ)
 open import MLTT.Athenian
-open import Builtin.String
+open import String
 
 module StaticInterface where
 ```
@@ -17,7 +17,6 @@ module StaticInterface where
 In @compLev , we articulated what we need in order to specify communication between communities. It is my hope that we will be able to describe the physical environment as well.
 
 
-=== Msgs and Actors with Mailboxes
 
 #figure(
   image("ShapeShorter.jpeg", width: 40%),
@@ -52,9 +51,10 @@ react to.  This is in generall called *type safety*. In our model, we will have 
 toy blocks, because they are classified due to their type. The mailbox of an actor, is like the
 wooden shape shorter, because it only accepts the blocks with the correct shape.
 
-Let us for a moment assume that our msgs are strings of text. Let us have three villages ,
-Posseidonia, Ourania and Potnia, that want to communicate with each other, to express their needs
-and produce.
+=== A tail of three villages
+
+Let us have three villages , Posseidonia, Ourania and Potnia, that want to communicate with each
+other, to express their needs and produce.
 
 #figure(
  diagram(
@@ -63,7 +63,6 @@ and produce.
    let ye = yellow.lighten(80%),
    let msg = teal.mix(blue.lighten(40%)),
    let actor = teal.mix(fuchsia),
-   let dash = (paint : teal.mix(black) , dash: "dashed"),
    spacing:2em,
    node-inset: 0.7em,     // padding around node body
    node-corner-radius: 0.7em,
@@ -97,17 +96,217 @@ and produce.
 
    edge(<ou-wood> , "-->", <pos-wood> , bend: 20%),
    edge(<po-wood> , "-->", <pos-wood> , bend: 10%, layer: 0),
-),
-caption: [Three villages and their interfaces.]
-)
+ ),
+ caption: [Three villages and their interfaces.]
+) <three-villages-1>
 
+The blue squares in our diagram represent msgs that are waiting to be delivered or they are on their
+way to their destination. The fuchsia squares are the actors that are waiting to receive a msg of
+the correct type.
+
+#box-code[
 ```agda
-Msg = {!!}
+Msg = String × ℕ
 ```
+]
+
+In our example, our msg consists of two parts, a string which we will use as a tag to distinguish
+between msgs, and a number that is the quantity of the commodity that is available.
+
+#box-code[
+```agda
+fish-tag = "I have fish"
+wood-tag = "I have wood"
+potatoes-tag = "I have potatoes"
+cherries-tag = "I have cherries"
+corn-tag = "I have corn"
+
+_to-Type : Bool → 𝓤₀ ̇ 
+_to-Type true = 𝟙
+_to-Type false = 𝟘
+
+msg-has-tag? : String → Msg →  Bool 
+msg-has-tag? tag2 (tag1 , quantity) = tag2 ≈? tag1
+
+T-msg-has-tag? : String → Msg → 𝓤₀ ̇ 
+T-msg-has-tag? tag msg = (msg-has-tag? tag msg) to-Type
+```
+]
+
+This is our function that checks whether the msg has the correct tag. The second function is a bit
+more tricky. It lifts the bool value into the type system. If it is false, in order to process the
+msg that arrived, we need to provide a proof of the
+#link("https://en.wikipedia.org/wiki/Type_theory#Intuitionistic_logic")[empty type] which is
+impossible, thus we do nothing.
+
+#box-code[
+```agda
+
+Msg-Predicate : 𝓤₁ ̇
+Msg-Predicate = Msg → 𝓤₀ ̇
+
+module three-villages-1 where
+ posseidonia-list-of-predicates : List (Msg-Predicate × Msg-or-Actor)
+ posseidonia-list-of-predicates =
+  T-msg-has-tag? fish-tag , ₘ ∷ T-msg-has-tag? wood-tag , ₐ ∷ T-msg-has-tag? potatoes-tag , ₐ ∷ []
+ 
+ potnia-list-of-predicates : List (Msg-Predicate × Msg-or-Actor)
+ potnia-list-of-predicates =
+  T-msg-has-tag? corn-tag , ₘ ∷ T-msg-has-tag? wood-tag , ₘ ∷ T-msg-has-tag? fish-tag , ₐ ∷ []
+ 
+ ourania-list-of-predicates : List (Msg-Predicate × Msg-or-Actor)
+ ourania-list-of-predicates =
+  T-msg-has-tag? fish-tag , ₐ ∷ T-msg-has-tag? wood-tag , ₘ ∷ T-msg-has-tag? cherries-tag , ₘ ∷ []
+ 
+ posseidonia-pred-of-predicates : (Msg-Predicate × Msg-or-Actor) → 𝓤₁ ̇
+ posseidonia-pred-of-predicates x = member x posseidonia-list-of-predicates
+ 
+ ourania-pred-of-predicates : (Msg-Predicate × Msg-or-Actor) → 𝓤₁ ̇
+ ourania-pred-of-predicates x = member x ourania-list-of-predicates
+ 
+ potnia-pred-of-predicates : (Msg-Predicate × Msg-or-Actor) → 𝓤₁ ̇
+ potnia-pred-of-predicates x = member x potnia-list-of-predicates
+
+```
+]
+
+Here, again we have the list of msg predicates of each village, that we use to check if the msg has
+the correct type. But we want to have a predicate, to lift the list into the type system. Thus, here
+our predicate tells the type system that we will only deal with predicates that are members of the
+list of the village.
+
+Let us now go back to @three-villages-1. What do we see? We see that the message `fish` can be
+delivered to two different actors, that there are two `wood` msgs but only one `wood` actor. At the
+same time, there is no msg to deliver to the `potatoes` actor and there are msgs that cannot be
+delivered to anyone because nobody wants them.
+
+Isn't this problematic?
+
+1. How will msgs be sent to the correct actor if there are two options? The answer is that the
+ implementation can send them to any of them, and the most desirable option would be to send them at
+ random. But we want the implementation to be fair, something that we will discuss in the next
+ sections.
+
+2. Won't we have undelivered msgs? Some type systems do provide the guarantee that all msgs will be
+ delivered to the same number of actors. We actually do not want this. Our system is an open
+ system. What this means is that other villages might have actors that want the other
+ msgs. Similarly for actors that do not have any message.
+
+
+#box-theory[What we really want is to make sure that at least one message is delivered. This , we call
+_progress_. ]
+
+As we can see, we can deliver two msgs.
+
+Let us now change things a little:
+
+
+#figure(
+ diagram(
+   let bl = blue.lighten(80%),
+   let gr = green.lighten(80%),
+   let ye = yellow.lighten(80%),
+   let msg = teal.mix(blue.lighten(40%)),
+   let actor = teal.mix(fuchsia),
+   spacing:2em,
+   node-inset: 0.7em,     // padding around node body
+   node-corner-radius: 0.7em,
+   node-fill: teal.mix(fuchsia),
+   node-shape: rect,
+
+   node((0,0), [fish or octapus], name: <pos-fish> , fill: msg),
+   node((1,0), [wood], name: <pos-wood> , fill: actor),
+   node((0,1), [potatoes], name: <pos-potatoes> , fill: actor , stroke: dash),
+
+   node(enclose: (<pos-fish>, <pos-potatoes>, <pos-wood>), align(bottom + right)[Poseidonia],
+     fill: bl, layer : -1 ),
+
+   node((2,0), [fish], name: <ou-fish> , fill: actor),
+   node((3,0), [wood], name: <ou-wood> , fill: msg),
+   node((2,1), [cherries], name: <ou-cherries> , fill: msg , stroke: dash),
+
+   node(enclose: (<ou-fish>, <ou-wood> , <ou-cherries>), align(bottom + right)[Ourania],
+     fill: gr, layer : -1 ),
+
+   node((1.2,2), [corn], name: <po-corn> , fill: msg , stroke: dash),
+   node((2.2,2), [wood or potatoes], name: <po-wood> , fill: msg),
+   node((1.2,3), [fish], name: <po-fish> , fill: actor),
+
+   node(enclose: (<po-corn>, <po-wood> , <po-fish>), align(bottom + right)[Potnia],
+     fill: ye, layer : -1 ),
+
+   edge-stroke: 0.12em + black.lighten(50%),
+
+   edge(<ou-wood> , "-->", <pos-wood> , bend: 20%),
+   edge(<po-wood> , "-->", <pos-wood> , bend: 10%, layer: 0, label:((body: "?" , side: bottom))),
+   edge(<po-wood> , "-->", <pos-potatoes> , bend: +10%, layer: 0, label:((body: "?" , side: bottom))),
+ ),
+ caption: [Three villages and their interfaces.]
+) <three-villages-2>
+
+#box-code[
+```agda
+octopus-tag = "I have octopus"
+
+msg-has-tags? : List String → Msg →  Bool 
+msg-has-tags? (tag2 ∷ xs) msg@(tag1 , quantity) = tag2 ≈? tag1 || msg-has-tags? xs msg
+msg-has-tags? [] msg = false
+
+T-msg-has-tags? : List String → Msg → 𝓤₀ ̇ 
+T-msg-has-tags? tags msg = (msg-has-tags? tags msg) to-Type
+
+module three-villages-2 where
+ posseidonia-list-of-predicates : List (Msg-Predicate × Msg-or-Actor)
+ posseidonia-list-of-predicates =
+  T-msg-has-tags? (fish-tag ∷ octopus-tag ∷ []) , ₘ ∷ T-msg-has-tag? wood-tag , ₐ ∷ T-msg-has-tag? potatoes-tag , ₐ ∷ []
+ 
+ potnia-list-of-predicates : List (Msg-Predicate × Msg-or-Actor)
+ potnia-list-of-predicates =
+  T-msg-has-tag? corn-tag , ₘ ∷ T-msg-has-tags? (wood-tag ∷ potatoes-tag ∷ []) , ₘ ∷ T-msg-has-tag? fish-tag , ₐ ∷ []
+ 
+ ourania-list-of-predicates : List (Msg-Predicate × Msg-or-Actor)
+ ourania-list-of-predicates =
+  T-msg-has-tag? fish-tag , ₐ ∷ T-msg-has-tag? wood-tag , ₘ ∷ T-msg-has-tag? cherries-tag , ₘ ∷ []
+ 
+ posseidonia-pred-of-predicates : (Msg-Predicate × Msg-or-Actor) → 𝓤₁ ̇
+ posseidonia-pred-of-predicates x = member x posseidonia-list-of-predicates
+ 
+ ourania-pred-of-predicates : (Msg-Predicate × Msg-or-Actor) → 𝓤₁ ̇
+ ourania-pred-of-predicates x = member x ourania-list-of-predicates
+ 
+ potnia-pred-of-predicates : (Msg-Predicate × Msg-or-Actor) → 𝓤₁ ̇
+ potnia-pred-of-predicates x = member x potnia-list-of-predicates
+
+```
+]
+
+What happens now?
+
+- Posseidonia has a msg that she has either fish or octopus. She does not know a priori. What does a
+  priori mean? it means that when the application was created, we anticipated that the fisherman
+  would have either fish or octopus. After the fisherman does go fishing, he will send the msg with
+  the correct tag. What does type safety mean here? It means that we take into account all the
+  information that we have a priori and try to prove properties for our systems, in all the possible
+  cases that might happen.
+
+- Potnia also has a msg that is more general than before. The good thing, here is that Posseidonia
+  has two actors, the one can have potatoes, the other wood. In any case, one of them will get the
+  message. Here even though , we do not know the exact type of produce, we are certain that the
+  message will be delivered.
+
+
+== Pointwise Reducibility
+
+We are now ready to provide our general definitions. Why do we call this _pointwise reducibility_ ?
+First of all, _Reducible_ means that at least one step of computation can happen. In our case, at
+least one msg can be delivered and processed by one actor. _Pointwise_ means that this is
+reducibility at one specific point in time. Interfaces are not constant and we will need stronger
+guarantees than pointwise reducibility to make sure that a system is reducible with another.
 
 
 
-Poseidonia has fish and octupus while it wants potatos. Ourania needs fish and it can provide wood and cherries. What this model describes is the information that those communities want to share between each other. Let us thus , for a moment,  say that they exchange information through text.
+
+
 
 
 #figure(
