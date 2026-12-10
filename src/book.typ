@@ -44,7 +44,8 @@ book: false,
 
 = Specification Language
 #include "Preface.typ"
-#include "StaticInterface.lagda.typ"
+#include "Spec-Introduction.lagda.typ"
+#include "PW-Reducible.lagda.typ"
 
 #show: appendix
 

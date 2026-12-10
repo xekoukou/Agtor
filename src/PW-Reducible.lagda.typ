@@ -1,11 +1,51 @@
-
-#import "@preview/color-my-agda:0.2.0": init-color-my-agda
-#import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
+#import "common.typ" : *
 
 #show: init-color-my-agda
 
+== Pointwise Reducibility
 
-= Pointwise reducibility
+We are now ready to provide our general definitions. Why do we call this _pointwise reducibility_ ?
+First of all, _Reducible_ means that at least one step of computation can happen. In our case, at
+least one msg can be delivered and processed by one actor. _Pointwise_ means that this is
+reducibility at one specific point in time. Interfaces are not constant and we will need stronger
+guarantees than pointwise reducibility to make sure that a system is reducible with another.
+
+
+
+
+
+
+
+#figure(
+ diagram(
+  spacing: (1cm, 4mm), // column and row gutter
+  node-inset: 8pt,     // padding around node body
+  node-fill: teal.mix(fuchsia),
+  edge-stroke: 2pt + gray,
+  node((0,0))[A], edge(), node((1,0))[B],
+  node((2,1))[C], node((2,-1), fill: orange)[D],
+  edge((1,0), (2,1), bend: 45deg),
+  edge((1,0), "=>", (2,-1), stroke: 1pt + black),
+ ),
+caption: [Hello]
+)
+
+
+#diagram(
+  spacing: 4pt,
+  node-stroke: 1pt,
+  node-fill: white,
+  node-corner-radius: 2pt,
+  node((0,0), [Sight], name: <sight>),
+  node((1,0), [Sound]),
+  node((2,0), [Smell], name: <smell>),
+  node((0,1), [Senses], colspan: 3),
+  node((0,0), rowspan: 2, colspan: 3,
+    fill: yellow, extrude: 4pt, layer: -1),
+)
+
+
+
 /*
 ```agda
 {-# OPTIONS --safe --without-K --exact-split #-}
