@@ -5,3 +5,9 @@
 #let dash = (paint : teal.mix(black) , thickness: 0.07em , dash: "dashed")
 #let box-theory(t) = box(fill:olive.lighten(90%), radius: 0.5em , inset:0.5em , t)
 #let box-code(t) = box(fill: yellow.lighten(90%) , radius: 0.5em , inset:0.5em , t)
+
+#let bl = blue.lighten(80%)
+#let gr = green.lighten(80%)
+#let ye = yellow.lighten(80%)
+#let msg = teal.mix(blue.lighten(40%))
+#let actor = teal.mix(fuchsia)

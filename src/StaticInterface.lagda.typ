@@ -14,7 +14,9 @@ module StaticInterface where
 
 == Introduction
 
-In @compLev , we articulated what we need in order to specify communication between communities. It is my hope that we will be able to describe the physical environment as well.
+In @compLev , we articulated what we need in order to specify communication between communities. It
+is my hope that we will be able to describe the physical environment with the same specification
+language.
 
 
 
@@ -37,43 +39,38 @@ and attempts to deliver it at the specified location. Some of its properties:
 
 - Anyone can send letters to anyone even if the other does not want them.
 
-- There is no guarantee that you will receive the correct type of mail. Haven't you ever bought
-  something online and you were sent the wrong item?
+- There is no guarantee that you will receive the correct type of mail. 
 
 Another example from the physical world is the *classified ads* in a newspaper. Here you send a msg to
 a very specific audience, but it is to more than one people. You may have a job offering, or a house
 to lend. Here, we do not have an address, more than one people receive it but we do not want people
 who are not qualified to respond to us.
 
+#box-theory()[
 In computer programming, we are really interested in only receiving msgs that we can process and
 react to.  This is in generall called *type safety*. In our model, we will have two types of entities,
 *msgs* and *actors* that have a mailbox and react to the messages they receive. Msgs can be viewed as
 toy blocks, because they are classified due to their type. The mailbox of an actor, is like the
 wooden shape shorter, because it only accepts the blocks with the correct shape.
-
+]
 === A tail of three villages
 
-Let us have three villages , Posseidonia, Ourania and Potnia, that want to communicate with each
-other, to express their needs and produce.
+Let us look at an example that might elucidate what we are trying to achieve.  Let us have three
+villages , Posseidonia, Ourania and Potnia, that want to communicate with each other, to express
+their needs and produce.
 
 #figure(
  diagram(
-   let bl = blue.lighten(80%),
-   let gr = green.lighten(80%),
-   let ye = yellow.lighten(80%),
-   let msg = teal.mix(blue.lighten(40%)),
-   let actor = teal.mix(fuchsia),
    spacing:2em,
    node-inset: 0.7em,     // padding around node body
    node-corner-radius: 0.7em,
-   node-fill: teal.mix(fuchsia),
    node-shape: rect,
 
    node((0,0), [fish], name: <pos-fish> , fill: msg),
    node((1,0), [wood], name: <pos-wood> , fill: actor),
    node((0,1), [potatoes], name: <pos-potatoes> , fill: actor , stroke: dash),
 
-   node(enclose: (<pos-fish>, <pos-potatoes>, <pos-wood>), align(bottom + right)[Poseidonia],
+   node(enclose: (<pos-fish>, <pos-potatoes>, <pos-wood>), align(bottom + right)[Posseidonia],
      fill: bl, layer : -1 ),
 
    node((2,0), [fish], name: <ou-fish> , fill: actor),
@@ -182,19 +179,17 @@ delivered to anyone because nobody wants them.
 
 Isn't this problematic?
 
-1. How will msgs be sent to the correct actor if there are two options? The answer is that the
- implementation can send them to any of them, and the most desirable option would be to send them at
- random. But we want the implementation to be fair, something that we will discuss in the next
- sections.
+1. How will msgs be sent to the correct actor if there are two options?
+
+#box-theory()[ The answer is that the implementation can send them to any of them, and the most
+desirable option would be to send them at random. But we want the implementation to be fair,
+something that we will discuss in the next sections.  ]
 
 2. Won't we have undelivered msgs? Some type systems do provide the guarantee that all msgs will be
- delivered to the same number of actors. We actually do not want this. Our system is an open
- system. What this means is that other villages might have actors that want the other
- msgs. Similarly for actors that do not have any message.
+ delivered to the same number of actors #cite(label("DARDHA2017253"))#cite(label("10.1145/3607849")) and thus avoid _deadlock_ .We do not have this property.
 
-
-#box-theory[What we really want is to make sure that at least one message is delivered. This , we call
-_progress_. ]
+#box-theory()[Our system is an open system. The external environment can influence our system. What
+ we really want is to make sure that at least one message is delivered. This , we call _progress_.]
 
 As we can see, we can deliver two msgs.
 
@@ -203,22 +198,16 @@ Let us now change things a little:
 
 #figure(
  diagram(
-   let bl = blue.lighten(80%),
-   let gr = green.lighten(80%),
-   let ye = yellow.lighten(80%),
-   let msg = teal.mix(blue.lighten(40%)),
-   let actor = teal.mix(fuchsia),
    spacing:2em,
    node-inset: 0.7em,     // padding around node body
    node-corner-radius: 0.7em,
-   node-fill: teal.mix(fuchsia),
    node-shape: rect,
 
    node((0,0), [fish or octapus], name: <pos-fish> , fill: msg),
    node((1,0), [wood], name: <pos-wood> , fill: actor),
    node((0,1), [potatoes], name: <pos-potatoes> , fill: actor , stroke: dash),
 
-   node(enclose: (<pos-fish>, <pos-potatoes>, <pos-wood>), align(bottom + right)[Poseidonia],
+   node(enclose: (<pos-fish>, <pos-potatoes>, <pos-wood>), align(bottom + right)[Posseidonia],
      fill: bl, layer : -1 ),
 
    node((2,0), [fish], name: <ou-fish> , fill: actor),
@@ -285,14 +274,122 @@ What happens now?
 - Posseidonia has a msg that she has either fish or octopus. She does not know a priori. What does a
   priori mean? it means that when the application was created, we anticipated that the fisherman
   would have either fish or octopus. After the fisherman does go fishing, he will send the msg with
-  the correct tag. What does type safety mean here? It means that we take into account all the
-  information that we have a priori and try to prove properties for our systems, in all the possible
-  cases that might happen.
+  the correct tag.
+
+  #box-theory()[ The type system allows us to encode all a priori knowledge and then we try to prove
+  properties for our systems, for all the possible states the systems might enter into.]
+
+  There is a chance that the message is about _fish_ and thus be delivered to one of the actors at
+  Ourania or Potnia. This is important.
+
+ #box-theory()[Other efforts to model distributed
+  systems#cite(label("DARDHA2017253"))#cite(label("10.1145/3607849")) only model interactions that
+  are certain to happen. But actual systems are about interactions that might happen. Modeling those
+  interactions allows us to also model our system as an open system. We can't know everything about
+  the environment, thus we cannot prove that some interactions will happen. But as we will see in
+  the next sections, if they do happen, we will know how our system reacts.]
 
 - Potnia also has a msg that is more general than before. The good thing, here is that Posseidonia
   has two actors, the one can have potatoes, the other wood. In any case, one of them will get the
   message. Here even though , we do not know the exact type of produce, we are certain that the
   message will be delivered.
+
+=== A common Secret
+
+#figure(
+ diagram(
+   spacing:2em,
+   node-inset: 0.7em,     // padding around node body
+   node-corner-radius: 0.7em,
+   node-shape: rect,
+
+   node((0,0), [fish or octapus], name: <pos-fish> , fill: msg),
+   node((1,0), [wood], name: <pos-wood> , fill: actor),
+   node((0,1), [potatoes], name: <pos-potatoes> , fill: actor , stroke: dash),
+
+   node(enclose: (<pos-fish>, <pos-potatoes>, <pos-wood>), align(bottom + right)[Posseidonia],
+     fill: bl, layer : -1 ),
+
+   node((2,0), [fish], name: <ou-fish> , fill: actor),
+   node((3,0), [wood], name: <ou-wood> , fill: msg),
+   node((2,1), [cherries], name: <ou-cherries> , fill: msg , stroke: dash),
+
+   node(enclose: (<ou-fish>, <ou-wood> , <ou-cherries>), align(bottom + right)[Ourania],
+     fill: gr, layer : -1 ),
+
+   node((1.2,2), [corn], name: <po-corn> , fill: msg , stroke: dash),
+   node((2.2,2), [wood or potatoes], name: <po-wood> , fill: msg),
+   node((1.2,3), [fish], name: <po-fish> , fill: actor),
+
+   node(enclose: (<po-corn>, <po-wood> , <po-fish>), align(bottom + right)[Potnia],
+     fill: ye, layer : -1 ),
+
+   node((-0.2 ,2), [wood], name: <ctx-wood> , fill: actor),
+   node((0.5 ,2), [?], name: <ctx-un> , fill: actor),
+   node((-0.4 ,3), [?], name: <ctx-un2> , fill: actor),
+   node(enclose: (<ctx-wood> , <ctx-un> , <ctx-un2>) , align(bottom + right)[environment],
+     fill: red.lighten(80%), layer : -1 ),
+
+
+   edge-stroke: 0.12em + black.lighten(50%),
+
+   edge(<ou-wood> , "-->", <pos-wood> , bend: 10%, layer: 0, label:((body: "?" , side: bottom))),
+   edge(<ou-wood> , "-->", <ctx-wood> , bend: 10%, layer: 0, label:((body: "?" , side: bottom))),
+ ),
+ caption: [Three villages and their interfaces.]
+) <three-villages-3>
+
+Our knowledge of the environment is limited, it might have an actor that accepts the _wood_ msg and
+we do not know it. Thus we cannot predict whether the msg will be delivered on Posseidonia or not,
+because msgs are sent to anyone that wants them, at random. To control the scope of the message to
+be delivered, we introduce _secrets_. Secrets are pieces of information ,owned by actors and msgs,
+that can not be forged. They act as a form of authentication. Secrets can be sent to other actors,
+and msgs will only go to the actors with the correct secrets.
+
+
+#figure(
+ diagram(
+   spacing:2em,
+   node-inset: 0.7em,     // padding around node body
+   node-corner-radius: 0.7em,
+   node-shape: rect,
+
+   node((0,0), [fish or octapus], name: <pos-fish> , fill: msg),
+   node((1,0), [secret-1 & wood], name: <pos-wood> , fill: actor),
+   node((0,1), [potatoes], name: <pos-potatoes> , fill: actor , stroke: dash),
+
+   node(enclose: (<pos-fish>, <pos-potatoes>, <pos-wood>), align(bottom + right)[Posseidonia],
+     fill: bl, layer : -1 ),
+
+   node((2,0), [fish], name: <ou-fish> , fill: actor),
+   node((3,0), [secret-1 & wood], name: <ou-wood> , fill: msg),
+   node((2,1), [cherries], name: <ou-cherries> , fill: msg , stroke: dash),
+
+   node(enclose: (<ou-fish>, <ou-wood> , <ou-cherries>), align(bottom + right)[Ourania],
+     fill: gr, layer : -1 ),
+
+   node((1.2,2), [corn], name: <po-corn> , fill: msg , stroke: dash),
+   node((2.2,2), [wood or potatoes], name: <po-wood> , fill: msg),
+   node((1.2,3), [fish], name: <po-fish> , fill: actor),
+
+   node(enclose: (<po-corn>, <po-wood> , <po-fish>), align(bottom + right)[Potnia],
+     fill: ye, layer : -1 ),
+
+   node((-0.2 ,2), [wood], name: <ctx-wood> , fill: actor),
+   node((0.5 ,2), [?], name: <ctx-un> , fill: actor),
+   node((-0.4 ,3), [?], name: <ctx-un2> , fill: actor),
+   node(enclose: (<ctx-wood> , <ctx-un> , <ctx-un2>) , align(bottom + right)[environment],
+     fill: red.lighten(80%), layer : -1 ),
+
+
+   edge-stroke: 0.12em + black.lighten(50%),
+
+
+   edge(<ou-wood> , "-->", <pos-wood> , bend: 10%, layer: 0, label:((body: "?" , side: bottom))),
+   edge(<ou-wood> , "-->", <ctx-wood> , bend: 10%, layer: 0, label:((body: "❌" , side: center))),
+ ),
+ caption: [Three villages and their interfaces.]
+) <three-villages-4>
 
 
 == Pointwise Reducibility

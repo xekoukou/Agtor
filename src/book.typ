@@ -1,7 +1,7 @@
 #import "common.typ": *
 
 #show: marginalia.setup.with(
-// inner: ( far: 5mm, width: 50mm, sep: 5mm ),
+inner: ( far: 5mm, width: 0mm, sep: 10mm ),
 outer: ( far: 5mm, width: 50mm, sep: 5mm ),
 // top: 2.5cm,
 // bottom: 2.5cm,
@@ -12,6 +12,10 @@ book: false,
 #show: init-color-my-agda
 #import "@preview/ilm:3.0.0": *
 
+#set par(
+  first-line-indent: 1em,
+  justify: true,
+)
 
 #show: ilm.with(
   title: text(fill: olive)[Ryaki],
