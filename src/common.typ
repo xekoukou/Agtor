@@ -2,10 +2,11 @@
 #import "./packages/fletcher/exports.typ" as fletcher: diagram, node, edge
 #import "@preview/marginalia:0.3.1" as marginalia: note, notefigure, wideblock
 
-#let dash = (paint : teal.mix(black) , thickness: 0.07em , dash: "dashed")
 #let box-theory(t) = box(fill:olive.lighten(90%), radius: 0.5em , inset:0.5em , t)
 #let box-code(t) = box(fill: yellow.lighten(90%) , radius: 0.5em , inset:0.5em , t)
+#let box-ref-code(t) = box(fill:aqua.lighten(90%), radius: 0.5em , inset:0.5em , t)
 
+#let dash = (paint : teal.mix(black) , thickness: 0.07em , dash: "dashed")
 #let bl = blue.lighten(80%)
 #let gr = green.lighten(80%)
 #let ye = yellow.lighten(80%)

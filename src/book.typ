@@ -45,9 +45,21 @@ book: false,
 = Specification Language
 #include "Preface.typ"
 #include "Spec-Introduction.lagda.typ"
+#include "Msg.lagda.typ"
+#include "Msg-Pred.lagda.typ"
 #include "PW-Reducible.lagda.typ"
 
 #show: appendix
 
+#include "PredP.lagda.typ"
+#include "Definitions.lagda.typ"
+#include "PW-Reducible-Proofs.lagda.typ"
+
 #list-of-figures()
 #bibliography("bibliography.bib")
+#import "common.typ": *
+
+#show: init-color-my-agda
+
+
+== Message Predicates

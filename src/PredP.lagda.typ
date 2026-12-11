@@ -1,10 +1,8 @@
-#import "@preview/color-my-agda:0.2.0": init-color-my-agda
-#import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
+#import "common.typ": *
 
 #show: init-color-my-agda
 
 = Predicates
-
 
 /*
 ```agda
@@ -16,21 +14,36 @@ module PredP where
 ```
 */
 
-A predicate defines a property that a term of a specific type _A_ must have.
+A predicate defines a property that a specific term of type `A` must have.  Examples can be found at
+@villages. There we defined a predicate for msgs :
 
+#box-ref-code()[
+```
+Msg-Predicate : 𝓤₁ ̇
+Msg-Predicate = Msg → 𝓤₀ ̇
+```
+]
+
+and another predicate here:
+
+#box-ref-code()[
+```
+(Msg-Predicate × Msg-or-Actor) → 𝓤₁ ̇
+```
+]
+
+#box-code()[
 ```agda
 module Pred (A : 𝓤 ̇) where
 
  Pred : ∀ 𝓥 → 𝓤 ⊔ 𝓥 ⁺ ̇
  Pred 𝓥 = (x : A) → 𝓥 ̇ 
 
-```
-/*
-```agda
 open Pred
 ```
-*/
-
+]
+#note([I wonder if it is neccesary to have different levels here??])
+#box-code()[
 ```agda
 module Pred₂ {A : 𝓤 ̇} (a : Pred A 𝓥) (b : Pred A 𝓦) where
  _&&ₚ_ : Pred A (𝓥 ⊔ 𝓦)
@@ -56,7 +69,14 @@ module Pred₂' {A : 𝓤 ̇} (a : Pred A 𝓥) (b : Pred A 𝓥) where
  
  ＝→⇐⇒ₚ : a ＝ b → a ⇔ₚ b
  ＝→⇐⇒ₚ refl = (λ v z → z) , (λ v z → z)
+```
+]
 
+#note()[Having both the term and its properties together is very useful. This is a technique that
+needs to be used everywhere.]
+
+#box-code()[
+```agda
 module ΣPred {A : 𝓤 ̇} {C : Pred A 𝓥} (σ : Σ C) where
 
  <_> : A
@@ -64,11 +84,19 @@ module ΣPred {A : 𝓤 ̇} {C : Pred A 𝓥} (σ : Σ C) where
 
  _str : C <_>
  _str = σ .pr₂
+```
+]
 
+
+A property on predicates that is closed under the two operators `&&ₚ` and `||ₚ`.
+
+#box-code()[
+```agda
 module _ where
  open ΣPred
  open Pred₂
- module ΣPred₂ {A : 𝓤 ̇} {C : Pred (Pred A 𝓥) 𝓦} (q : (s e : Σ C) → C (< s > ||ₚ < e >)) (w : (s e : Σ C) → C (< s > &&ₚ < e >)) (s e : Σ C) where
+ module ΣPred₂ {A : 𝓤 ̇} {C : Pred (Pred A 𝓥) 𝓦}
+     (q : (s e : Σ C) → C (< s > ||ₚ < e >)) (w : (s e : Σ C) → C (< s > &&ₚ < e >)) (s e : Σ C) where
 
   _||_ : Σ C
   _||_ = (< s > ||ₚ < e >) , (q s e)
@@ -77,7 +105,5 @@ module _ where
   _&&_ : Σ C
   _&&_ = (< s > &&ₚ < e >) , (w s e)
 
-  
- 
-
 ```
+]
