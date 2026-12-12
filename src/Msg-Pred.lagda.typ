@@ -21,45 +21,55 @@ open import Lists
 ```
 */
 
+The next thing that we need to define is `message predicates`, ie predicates that filter msgs to
+those that have a specific property, for example, have the correct secrets. Since predicates are a
+very common construct, we define them at @predicates for any type `A` , and we will use this general
+definition here.
+
+#box-code()[
 ```agda
 module Msg-Pred (Data : 𝓤 ̇) (Secret : 𝓤 ̇) where
-
-open import Msg Data Secret
-
--- We have propositional equality which can be derived from (A → B , B → A)
-_⇔_ : (A B : 𝓦 ̇) → 𝓦 ̇
-A ⇔ B = (A → B) × (B → A)
-
 ```
+]
 
-At the moment, I consider BSet to not be a proposition. In the future, we might need
-to have two different definitions, one of it being a proposition.
-
+/*
 ```agda
-
-<BSet> : ∀ 𝓥 → 𝓤 ⊔ 𝓥 ⁺ ̇
-<BSet> 𝓥 = Pred Msg 𝓥
-
-Cm : ∀ 𝓥 → Pred (<BSet> 𝓥) (𝓤 ⊔ 𝓥)
-Cm 𝓥 P = (∀ ascrs scrs x → scrs ⊃ ascrs × ascrs ⊃ scrs → P (ascrs , x) ⇔ (P (scrs , x)))
-
-BSet : ∀ 𝓥 → 𝓤 ⊔ 𝓥 ⁺ ̇
-BSet 𝓥 = Σ (Cm 𝓥)
-
--- bset-is-prop : (bs : BSet 𝓥) → (∀ mp → is-prop (< bs > mp))
--- bset-is-prop bs = bs .pr₂ .pr₁
-
-_symm : (bs : BSet 𝓥)
- → (ascrs scrs : List Secret) (x : Content) →
-   (scrs ⊃ ascrs) × (ascrs ⊃ scrs) →
-   < bs > (ascrs , x) ⇔ < bs > (scrs , x)
-_symm bs = bs .pr₂
-
-module BSet₂ {𝓥} = ΣPred₂ {C = Cm 𝓥} (λ a b ascrs scrs msg eq@(eq1 , eq2) → (λ { (inl v) → inl (a .pr₂ scrs ascrs msg (eq2 , eq1) .pr₂ v) ; (inr v) → inr (b .pr₂ ascrs scrs msg eq .pr₁ v)}) , λ { (inl v) → inl (a .pr₂ scrs ascrs msg (eq2 , eq1) .pr₁ v) ; (inr v) → inr (b .pr₂ ascrs scrs msg eq .pr₂ v)}) (λ a b → λ ascrs scrs x eq → (λ (z , y) → (a .pr₂ scrs ascrs x ((eq .pr₂) , (eq .pr₁)) .pr₂ z) , (b .pr₂ scrs ascrs x ((eq .pr₂) , (eq .pr₁)) .pr₂ y))
-   , λ (z , y) → (a .pr₂ ascrs scrs x eq .pr₂ z) , (b .pr₂ ascrs scrs x eq .pr₂ y))
-
-open BSet₂ public renaming (_||_ to _∨_ ; _&&_ to _∧_)
-
-
-
+open import Definitions
+open import Msg Data Secret
 ```
+*/
+
+One property we are interested is that our predicate is symmetric, meaning that the authentication
+ignores the order of the secrets. #note([I do not really know if this is useful. I doubt we will
+ever use it.])
+
+#box-code()[
+```agda
+Msg-Pred-is-Sym : ∀ 𝓥 → (Msg Pred 𝓥) Pred (𝓤 ⊔ 𝓥)
+Msg-Pred-is-Sym 𝓥 P = (∀ ascrs scrs x → scrs ⊃ ascrs × ascrs ⊃ scrs
+                       → P (ascrs , x) ⇔ (P (scrs , x)))
+```
+]
+
+Our msg predicates thus need to be symmetric and from now on we will call them `MType`s.
+
+#box-code()[
+```agda
+MType : ∀ 𝓥 → 𝓤 ⊔ 𝓥 ⁺ ̇
+MType 𝓥 = Σ (Msg-Pred-is-Sym 𝓥)
+
+_symm : (bs : MType 𝓥)
+ → (ascrs scrs : List Secret) (x : Content) →  (scrs ⊃ ascrs) × (ascrs ⊃ scrs)
+ → < bs > (ascrs , x) ⇔ < bs > (scrs , x)
+_symm bs = bs .pr₂
+```
+]
+
+Also , from @msg-pred-prop :
+
+#box-code()[
+```
+module MType₂ {𝓥} = ΣPred₂ {C = Msg-Pred-is-Sym 𝓥} sym-is-||ₚ-closed sym-is-&&ₚ-closed
+open MType₂ public renaming (_||_ to _∨_ ; _&&_ to _∧_)
+```
+]

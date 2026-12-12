@@ -340,7 +340,7 @@ What happens now?
 ) <three-villages-3>
 
 Our knowledge of the environment is limited, it might have an actor that accepts the _wood_ msg and
-we do not know it. Thus we cannot predict whether the msg will be delivered on Posseidonia or not,
+we do not know it. Thus we cannot predict whether the msg will be delivered to Posseidonia or not,
 because msgs are sent to anyone that wants them, at random. To control the scope of the message to
 be delivered, we introduce _secrets_.
 

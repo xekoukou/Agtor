@@ -2,7 +2,7 @@
 
 #show: init-color-my-agda
 
-= Predicates
+= Predicates <predicates>
 
 /*
 ```agda
@@ -24,7 +24,7 @@ Msg-Predicate = Msg → 𝓤₀ ̇
 ```
 ]
 
-and another predicate here:
+and a predicate for `msg predicates` here:
 
 #box-ref-code()[
 ```
@@ -36,8 +36,8 @@ and another predicate here:
 ```agda
 module Pred (A : 𝓤 ̇) where
 
- Pred : ∀ 𝓥 → 𝓤 ⊔ 𝓥 ⁺ ̇
- Pred 𝓥 = (x : A) → 𝓥 ̇ 
+ _Pred_ : ∀ 𝓥 → 𝓤 ⊔ 𝓥 ⁺ ̇
+ _Pred_ 𝓥 = (x : A) → 𝓥 ̇ 
 
 open Pred
 ```
@@ -45,11 +45,11 @@ open Pred
 #note([I wonder if it is neccesary to have different levels here??])
 #box-code()[
 ```agda
-module Pred₂ {A : 𝓤 ̇} (a : Pred A 𝓥) (b : Pred A 𝓦) where
- _&&ₚ_ : Pred A (𝓥 ⊔ 𝓦)
+module Pred₂ {A : 𝓤 ̇} (a : A Pred 𝓥) (b : A Pred 𝓦) where
+ _&&ₚ_ : A Pred (𝓥 ⊔ 𝓦)
  _&&ₚ_ x = a x × b x
 
- _||ₚ_ : Pred A (𝓥 ⊔ 𝓦)
+ _||ₚ_ : A Pred (𝓥 ⊔ 𝓦)
  _||ₚ_ x = a x + b x
 
  infix 2 _⇒ₚ_
@@ -64,7 +64,7 @@ module Pred₂ {A : 𝓤 ̇} (a : Pred A 𝓥) (b : Pred A 𝓦) where
  _⇔ₚ_ : 𝓤 ⊔ 𝓥 ⊔ 𝓦 ̇
  _⇔ₚ_ = _⇒ₚ_ × _⇐ₚ_
 
-module Pred₂' {A : 𝓤 ̇} (a : Pred A 𝓥) (b : Pred A 𝓥) where
+module Pred₂' {A : 𝓤 ̇} (a : A Pred 𝓥) (b : A Pred 𝓥) where
  open Pred₂
  
  ＝→⇐⇒ₚ : a ＝ b → a ⇔ₚ b
@@ -77,7 +77,7 @@ needs to be used everywhere.]
 
 #box-code()[
 ```agda
-module ΣPred {A : 𝓤 ̇} {C : Pred A 𝓥} (σ : Σ C) where
+module ΣPred {A : 𝓤 ̇} {C : A Pred 𝓥} (σ : Σ C) where
 
  <_> : A
  <_> = σ .pr₁
@@ -95,7 +95,7 @@ A property on predicates that is closed under the two operators `&&ₚ` and `||�
 module _ where
  open ΣPred
  open Pred₂
- module ΣPred₂ {A : 𝓤 ̇} {C : Pred (Pred A 𝓥) 𝓦}
+ module ΣPred₂ {A : 𝓤 ̇} {C : (A Pred 𝓥) Pred 𝓦}
      (q : (s e : Σ C) → C (< s > ||ₚ < e >)) (w : (s e : Σ C) → C (< s > &&ₚ < e >)) (s e : Σ C) where
 
   _||_ : Σ C
