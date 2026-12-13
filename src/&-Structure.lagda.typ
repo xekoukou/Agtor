@@ -3,7 +3,7 @@
 #show: init-color-my-agda
 
 
-=== *&*-Structure of `MTypes`
+=== *&*-Structure
 
 /*
 ```agda
@@ -33,26 +33,41 @@ open import Msg-Pred-properties Msg Secret
 ```
 */
 
+As we saw in our example of our three villages in @villages, each village was described by a number of
+msg predicates, that were either an `actor` or a `msg`.
+
+An actor is reacting to a msg, while a msg is emitting information to an actor. Let us thus
+distinguish the msg predicates by their type of action.
+
 #box-code()[
 ```agda
-_₂ : (MType 𝓥) × 𝟚 → 𝟚
-(bs , ₂) ₂ = ₂
+data Is-acting : 𝓤₀ ̇ where
+ is-reacting : Is-acting
+ is-emitting : Is-acting
+```
+]
 
-_＝₂_ : ∀ {𝓥} → (x y : MType 𝓥 × 𝟚) → 𝓤 ⊔ 𝓥 ̇
-x ＝₂ y = (x ₂ ＝ y ₂) × (< < y > > ⇔ₚ < < x > >)
+Each MType with their polarity will simply be called an element type or `EType`, because most of the time they are part of a whole.
 
+#box-code()[
+```agda
+EType : ∀ 𝓥 → 𝓤 ⊔ 𝓥 ⁺ ̇
+EType 𝓥 = MType 𝓥 × Is-acting
+```
+]
 
-<&PSet> : ∀ 𝓥 𝓦 → 𝓤 ⊔ 𝓥 ⁺ ⊔ 𝓦 ⁺ ̇
-<&PSet> 𝓥 𝓦 = (MType 𝓥 × 𝟚) Pred 𝓦 
+We are now ready to define the &-structure of a `system`. The &-structure of a system is a predicate
+that describes all its `ETypes` at any given moment. The `&` symbol is used because a system was
+created by conjoining multiple elements or other systems together.
 
-C&p : ∀ 𝓥 𝓦 → (<&PSet> 𝓥 𝓦) Pred (𝓤 ⊔ 𝓥 ⁺ ⊔ 𝓦)
-C&p 𝓥 𝓦 P = 𝟙
+#note()[TODO: At the moment, we do not define any properties of the &-Struct]
+#box-code()[
+```agda
 
-&PSet : ∀ 𝓥 𝓦 → 𝓤 ⊔ 𝓥 ⁺ ⊔ 𝓦 ⁺ ̇
-&PSet 𝓥 𝓦 = Σ (C&p 𝓥 𝓦)
+&-has-prop : ∀ 𝓥 𝓦 → ((EType 𝓥) Pred 𝓦) Pred (𝓤 ⊔ 𝓥 ⁺ ⊔ 𝓦)
+&-has-prop 𝓥 𝓦 P = 𝟙
 
-module &ΣPred₂ {𝓥} {𝓦} = ΣPred₂ {C = C&p 𝓥 𝓦} (λ s e → cons-is-non-empty) (λ s e → cons-is-non-empty)
-
-open &ΣPred₂ public
+&-Struct : ∀ 𝓥 𝓦 → 𝓤 ⊔ 𝓥 ⁺ ⊔ 𝓦 ⁺ ̇
+&-Struct 𝓥 𝓦 = Σ (&-has-prop 𝓥 𝓦)
 ```
 ]

@@ -21,9 +21,12 @@ open import Lists
 ```
 */
 
+#box-code()[
 ```agda
 module Msg-Pred-properties (Data : 𝓤 ̇) (Secret : 𝓤 ̇) where
 ```
+]
+
 /*
 ```agda
 open import Msg Data Secret

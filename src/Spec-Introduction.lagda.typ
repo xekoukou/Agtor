@@ -8,7 +8,7 @@ open import MLTT.Spartan renaming (𝟚 to Msg-or-Actor ; ₀ to ₘ ; ₁ to �
 open import MLTT.Athenian
 open import String
 
-module StaticInterface where
+module Spec-Introduction where
 ```
 */
 

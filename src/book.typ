@@ -48,12 +48,15 @@ book: false,
 #include "Msg.lagda.typ"
 #include "Msg-Pred.lagda.typ"
 #include "&-Structure.lagda.typ"
+#include "Structure.lagda.typ"
 
 #show: appendix
 
 #include "Definitions.lagda.typ"
 #include "PredP.lagda.typ"
 #include "Msg-Pred-properties.lagda.typ"
+#include "&-Structure-properties.lagda.typ"
+#include "Structure-properties.lagda.typ"
 
 #list-of-figures()
 #bibliography("bibliography.bib")

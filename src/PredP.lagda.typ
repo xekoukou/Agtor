@@ -9,8 +9,6 @@
 {-# OPTIONS --safe --without-K --exact-split #-}
 
 open import MLTT.Spartan
-
-module PredP where
 ```
 */
 
@@ -34,6 +32,8 @@ and a predicate for `msg predicates` here:
 
 #box-code()[
 ```agda
+module PredP where
+
 module Pred (A : 𝓤 ̇) where
 
  _Pred_ : ∀ 𝓥 → 𝓤 ⊔ 𝓥 ⁺ ̇
