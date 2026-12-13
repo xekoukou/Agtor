@@ -34,7 +34,7 @@ module Msg-Pred (Data : 𝓤 ̇) (Secret : 𝓤 ̇) where
 
 /*
 ```agda
-open import Definitions
+open import Some-Definitions
 open import Msg Data Secret
 ```
 */

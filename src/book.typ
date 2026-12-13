@@ -52,11 +52,15 @@ book: false,
 
 #show: appendix
 
-#include "Definitions.lagda.typ"
+= Properties and General Definitions
+
+#set heading(offset: 1)
+#include "Some-Definitions.lagda.typ"
 #include "PredP.lagda.typ"
 #include "Msg-Pred-properties.lagda.typ"
 #include "&-Structure-properties.lagda.typ"
 #include "Structure-properties.lagda.typ"
+#set heading(offset: 0)
 
 #list-of-figures()
 #bibliography("bibliography.bib")
