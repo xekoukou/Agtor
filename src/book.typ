@@ -1,4 +1,5 @@
 #import "common.typ": *
+#import "@preview/ilm:3.0.0": *
 
 #show: marginalia.setup.with(
 inner: ( far: 5mm, width: 0mm, sep: 10mm ),
@@ -10,7 +11,9 @@ book: false,
 )
 
 #show: init-color-my-agda
-#import "@preview/ilm:3.0.0": *
+
+#show: thmbox-init()
+
 
 #set par(
   first-line-indent: 1em,
@@ -27,7 +30,7 @@ book: false,
 #show raw.where(block: true): set text(size: 0.9em)
 #show figure: set text(size: 0.7em)
 
-#set heading(numbering: "I.1.a")
+#set heading(numbering: "I.1.a.1")
 
 #cover-page()
 
@@ -43,13 +46,18 @@ book: false,
 #include "Revolution.typ"
 
 = Specification Language
-#include "Preface.typ"
-#include "Spec-Introduction.lagda.typ"
-#include "Msg.lagda.typ"
-#include "Msg-Pred.lagda.typ"
-#include "&-Structure.lagda.typ"
-#include "Structure.lagda.typ"
+#set heading(offset: 1)
+  #include "Preface.typ"
+  #include "Spec-Introduction.lagda.typ"
+    #set heading(offset: 2)
+    #include "Msg.lagda.typ"
+    #include "Msg-Pred.lagda.typ"
+    #include "&-Structure.lagda.typ"
+    #include "Structure.lagda.typ"
+    #set heading(offset: 1)
+  #include "Mom-Struct-Coupling.lagda.typ"
 
+#set heading(offset: 0)
 #show: appendix
 
 = Properties and General Definitions
@@ -61,6 +69,7 @@ book: false,
 #include "&-Structure-properties.lagda.typ"
 #include "Structure-properties.lagda.typ"
 #set heading(offset: 0)
+#include "Mom-Struct-Coupling-properties.lagda.typ"
 
 #list-of-figures()
 #bibliography("bibliography.bib")

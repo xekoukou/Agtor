@@ -2,16 +2,10 @@
 
 #show: init-color-my-agda
 
-== Pointwise Reducibility
+== Momentary Structural Coupling
 
-We are now ready to provide our general definitions. Why do we call this _pointwise reducibility_ ?
-First of all, _Reducible_ means that at least one step of computation can happen. In our case, at
-least one msg can be delivered and processed by one actor. _Pointwise_ means that this is
-reducibility at one specific point in time. Interfaces are not constant and we will need stronger
-guarantees than pointwise reducibility to make sure that a system is reducible with another.
-
-
-
+Now that we have laid down our definitions, we are ready to discuss when two systems `A` and `B`
+structurally guarantee that a communication step is possible at a specific moment in time.
 
 
 

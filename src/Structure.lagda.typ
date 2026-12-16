@@ -3,7 +3,7 @@
 #show: init-color-my-agda
 
 
-=== Structure in General
+= Structure
 
 /*
 ```agda

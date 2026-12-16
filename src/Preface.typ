@@ -1,6 +1,6 @@
 #import "common.typ" : *
 
-== Preface
+= Preface
 
 The remaining sections of this document will define a specification language for asynchronous
 communications that supports the requirements which we defined in the previous sections. It will use

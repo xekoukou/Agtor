@@ -36,13 +36,19 @@ open import &-Structure Msg Secret
 
 #box-code()[
 ```agda
-_is-reacting : EType 𝓥 → 𝓤₀ ̇
-(_ , is-reacting) is-reacting = 𝟙
-(_ , is-emitting) is-reacting = 𝟘
+_is-Reacting : EType 𝓥 → 𝓤₀ ̇
+(_ , is-reacting) is-Reacting = 𝟙
+(_ , is-emitting) is-Reacting = 𝟘
 
-_is-emitting : EType 𝓥 → 𝓤₀ ̇
-(_ , is-reacting) is-emitting = 𝟘
-(_ , is-emitting) is-emitting = 𝟙
+_is-Emitting : EType 𝓥 → 𝓤₀ ̇
+(_ , is-reacting) is-Emitting = 𝟘
+(_ , is-emitting) is-Emitting = 𝟙
+
+Reactor : ∀ 𝓥 → _
+Reactor 𝓥 = Σ et ꞉ EType 𝓥 , (et is-Reacting)
+
+Emitter : ∀ 𝓥 → _
+Emitter 𝓥 = Σ et ꞉ EType 𝓥 , (et is-Emitting)
 
 _＝ₑₗ_ : ∀ {𝓥} → (x y : EType 𝓥) → 𝓤 ⊔ 𝓥 ̇
 x ＝ₑₗ y = (x str ＝ y str) × (< < y > > ⇔ₚ < < x > >)
@@ -50,5 +56,19 @@ x ＝ₑₗ y = (x str ＝ y str) × (< < y > > ⇔ₚ < < x > >)
 module &-Struct₂ {𝓥} {𝓦} = ΣPred₂ {C = &-has-prop 𝓥 𝓦} (λ s e → cons-is-non-empty) (λ s e → cons-is-non-empty)
 
 open &-Struct₂ public
+
+emitter-in : &-Struct 𝓥 𝓦 → _ ̇
+emitter-in p = Σ v ꞉ _ , < p > (v , is-emitting)
+
+reactor-in : &-Struct 𝓥 𝓦 → _ ̇
+reactor-in p = Σ v ꞉ _ , < p > (v , is-reacting)
+
+
+⋁r∈_ : &-Struct 𝓥 𝓦 → MType (𝓤 ⊔ 𝓥 ⁺ ⊔ 𝓦)
+⋁r∈_ &p =
+    (λ x → Σ l ꞉ reactor-in &p ,  < < l > > x)
+  , λ ascrs scrs m (lt , mt) →
+        (λ (l , cnd) → l , ((< l > str) ascrs scrs m (lt , mt) .pr₁ cnd))
+      , (λ (l , cnd) → l , ((< l > str) ascrs scrs m (lt , mt) .pr₂ cnd))
 ```
 ]
