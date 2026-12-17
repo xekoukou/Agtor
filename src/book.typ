@@ -46,18 +46,14 @@ book: false,
 #include "Revolution.typ"
 
 = Specification Language
-#set heading(offset: 1)
   #include "Preface.typ"
   #include "Spec-Introduction.lagda.typ"
-    #set heading(offset: 2)
     #include "Msg.lagda.typ"
     #include "Msg-Pred.lagda.typ"
     #include "&-Structure.lagda.typ"
     #include "Structure.lagda.typ"
-    #set heading(offset: 1)
   #include "Mom-Struct-Coupling.lagda.typ"
 
-#set heading(offset: 0)
 #show: appendix
 
 = Properties and General Definitions

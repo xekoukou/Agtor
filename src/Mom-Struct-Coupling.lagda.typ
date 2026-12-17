@@ -2,7 +2,7 @@
 
 #show: init-color-my-agda
 
-= Momentary Structural Coupling
+== Momentary Structural Coupling
 
 Now that we have laid down our definitions, we are ready to discuss when two systems `A` and `B`
 structurally guarantee that a communication step is possible at a specific moment in time.
@@ -35,13 +35,59 @@ open import Structure-properties Data Secret
 
 open ΣPred
 ```
-
-As we we saw in @villages-3 , for a specific `&-Structure`, all we need is that an emitter is
-guaranteed to be accepted by any of the reactors of the other system. Thus, we need a covering of
-the predicate of an emitter by the reactors of the other system. The union of all reactors is the
-maximum covering that we can build, thus this will be our condition.
-
 */
+
+#figure(
+ diagram(
+   spacing:2.3em,
+   node-inset: 0.7em,     // padding around node body
+   node-corner-radius: 0.7em,
+   node-shape: rect,
+
+   node((0,1), [(p-2 or p-3) and p-4], name: <m1> , fill: msg),
+   node((1,1), [ p-2 ], name: <a1> , fill: actor),
+   node((0,2), [ p-3 ], name: <a2> , fill: actor),
+
+   node(enclose: (<m1>, <a1> , <a2>),
+     fill: bl , layer : -1 ),
+
+
+   node((2,0), [ p-1 ], name: <m2> , fill: msg),
+   node((3,0), [ p-2 ], name: <a3> , fill: actor),
+   node((2,1), [ p-3 ], name: <a4> , fill: actor),
+
+   node(enclose: (<m2>, <a4>, <a3>), name: <c1> , align(bottom + right)[case 1],
+     fill: gr, layer : -1 ),
+
+   node((2,2), [ p-3 ], name: <a5> , fill: actor),
+   node((3,2), [ p-2 ], name: <m3> , fill: msg),
+   node((2,3), [ p-1 ], name: <m4> , fill: msg),
+
+   node(enclose: (<a5>, <m3> , <m4>), name: <c2> , align(bottom + right)[case 2],
+     fill: gr, layer : -1 ),
+
+   node(enclose: (<c1>, <c2>),
+     layer : -1 , stroke: dotted),
+
+   edge-stroke: 0.12em + black.lighten(50%),
+
+   edge(<m1> , "-->", <a3> , bend: 20% , layer : 0),
+   edge(<m1> , "-->", <a4> , bend: -20% , layer : 0),
+   edge(<m3> , "-->", <a1> , bend: 20% , layer : 0),
+/*   edge(<po-wood> , "-->", <pos-wood> , bend: 10%, layer: 0, label:((body: "?" , side: bottom))),
+   edge(<po-wood> , "-->", <pos-potatoes> , bend: +10%, layer: 0, label:((body: "?" , side: bottom))),
+*/
+
+    ),
+ caption: [One interaction is possible in any of the two cases.]
+) <mom-1>
+
+
+As we we saw in @three-villages-2 , for a specific `&-Structure`, all we need is that an emitter is
+guaranteed to be accepted by any of the reactors of the other system. Thus, we need a covering of
+the predicate of an emitter by the reactors of the other system. The union (`⋁r∈`) of all reactors
+is the maximum covering that we can build, thus this will be our condition.
+
 #box-code()[
 ```agda
 -- TODO It should be non-empty.
@@ -79,7 +125,8 @@ One-interaction-is-possible a b
 ```
 ]
 
-== Structural Abstraction
+
+=== Structural Abstraction
 
 We have now defined the condition for two systems to be momentarily coupled. We saw that this
 depends on the structure of those systems. This is problematic, because any change inside one of the
@@ -107,15 +154,57 @@ pa ⊑ pb = ∀{𝓥' 𝓦' 𝓣'} → (ctx : Struct 𝓥' 𝓦' 𝓣')
 ```
 ]
 
-Now, we need to define a rule that would allow us to find structures that substitutes another.
-We do this by defining a partial order on structures.
+Now that we have defined our goal, we need to find a relation between systems `a` and `b` that makes
+`a` a substitute of `b`.  We do this by defining a partial order on structures.
 
-First of all:
+#figure(
+ diagram(
+   spacing:2.3em,
+   node-inset: 0.7em,     // padding around node body
+   node-corner-radius: 0.7em,
+   node-shape: rect,
+
+   node((0,0), [ p-3 and p-4 ], name: <m1> , fill: msg),
+   node((1,0), [... ], name: <a1> , fill: actor),
+   node((0,1), [ ... ], name: <a2> , fill: actor),
+
+   node(enclose: (<m1>, <a1> , <a2>),
+     fill: bl , layer : -1 ),
+
+
+   node((2,0), [ p-3 ], name: <m2> , fill: msg),
+   node((3,0), [ ... ], name: <a3> , fill: actor),
+   node((2,1), [ ... ], name: <a4> , fill: actor),
+
+   node(enclose: (<m2>, <a4>, <a3>), name: <c1>,
+     fill: gr, layer : -1 ),
+
+   node((4,0), [ p-2 ], name: <a5> , fill: actor),
+   node((5,0), [ p-1 ], name: <a6> , fill: actor),
+   node((4,1), [ ... ], name: <m4> , fill: msg),
+
+   node(enclose: (<a5>, <a6> , <m4>), name: <c2>,
+     fill: ye, layer : -1 ),
+
+   edge-stroke: 0.12em + black.lighten(50%),
+
+   edge(<m1> , "o-o", <m2> , bend: 20% , layer : 0 ,stroke: 0.12em + red),
+   edge(<m1> , "-->", <a5> , bend: 20% , layer : 0 , stroke: 0.12em + red.lighten(50%)),
+   edge(<m1> , "-->", <a6> , bend: -20% , layer : 0 , stroke: 0.12em + red.lighten(50%)),
+   edge(<m2> , "-->", <a5> , bend: 20% , layer : 0),
+   edge(<m2> , "-->", <a6> , bend: -20% , layer : 0),
+    ),
+ caption: [example for @pr1]
+) <mom-2>
+
+
 
 #proposition[
-if for every emitter `bem` of &-structure `b`, `a` has a smaller emitter `aem` , then if
-the emitter `bem` is guaranteed to interact with the `ctx`, so does `aem`.
+if for an emitter `em-b` of &-structure `b`, `a` has a smaller emitter `em-a` , then if
+the emitter `em-b` is guaranteed to interact with the `ctx`, so does `em-a`.
 ] <pr1>
+
+Because of this, we define:
 
 #box-code()[
 ```agda
@@ -124,10 +213,52 @@ the emitter `bem` is guaranteed to interact with the `ctx`, so does `aem`.
 ```
 ]
 
+#figure(
+ diagram(
+   spacing:2.3em,
+   node-inset: 0.7em,     // padding around node body
+   node-corner-radius: 0.7em,
+   node-shape: rect,
+
+   node((0,0), [ p-3 ], name: <a10> , fill: actor),
+   node((1,0), [ p-2 ], name: <a1> , fill: actor),
+   node((0,1), [ p-4 or p-5 ], name: <a9> , fill: actor),
+
+   node(enclose: (<a10>, <a1> , <a9>),
+     fill: bl , layer : -1 ),
+
+
+   node((2,0), [ ... ], name: <a2> , fill: actor),
+   node((3,0), [ p-2 ], name: <a3> , fill: actor),
+   node((2,1), [ p-3 or p-4 ], name: <a4> , fill: actor),
+
+   node(enclose: (<a2>, <a4>, <a3>), name: <c1>,
+     fill: gr, layer : -1 ),
+
+   node((4,0), [ ... ], name: <a5> , fill: actor),
+   node((5,0), [ ... ], name: <a6> , fill: actor),
+   node((4,1), [ P-5 ], name: <m4> , fill: msg),
+
+   node(enclose: (<a5>, <a6> , <m4>), name: <c2>,
+     fill: ye, layer : -1 ),
+
+   edge-stroke: 0.12em + black.lighten(50%),
+
+   edge(<a1> , "o-o", <a3> , bend: 20% , layer : 0 ,stroke: 0.12em + red),
+   edge(<a9> , "o-o", <a4> , bend: 10% , layer : 0 ,stroke: 0.12em + red),
+   edge(<a10> , "o-o", <a4> , bend: 10% , layer : 0 ,stroke: 0.12em + red),
+   edge(<a10> , "<--", <m4> , bend: 10% , layer : 0 ,stroke: 0.12em + red.lighten(50%)),
+   edge(<a9> , "<--", <m4> , bend: 10% , layer : 0 ,stroke: 0.12em + red.lighten(50%)),
+   edge(<a3> , "<--", <m4> , bend: 10% , layer : 0),
+   edge(<a4> , "<--", <m4> , bend: 10% , layer : 0),
+    ),
+ caption: [example for @pr2]
+) <mom-3>
+
 #proposition[
 
-if for every reactor `bre` of &-structure `b` , `bre` is covered by the reactors of `a`, then if an
-emitter of the context is covered by the reactors of `bre` , it will also be covered by the reactors
+if for every reactor `re-b` of &-structure `b` , `re-b` is covered by the reactors of `a`, then if an
+emitter of the context is covered by the reactors of `re-b` , it will also be covered by the reactors
 of `a`.
 
 ] <pr2>
@@ -196,28 +327,40 @@ a ≼ b = (&a : Σ < a >) → Σ &b ꞉ Σ < b >  , < &a > ≼& < &b >
 
 The proofs can be found in @mom-proofs.
 
-== Structural Complement
+=== Structural Complement
 
 There are cases where we do not know the structure of the system we are replacing. We might only
 know the context. What structural properties should our system have in order to momentarily interact
 with that specific context?
 
+We know from the previous section that if `a ≼ b` and `b` is coupled with `c`, then `a` is coupled
+with `c`. Thus, all we need to find is the greatest `b` that is coupled with `c`. It shouldn't have
+any elements that do not contribute in the interaction with c, and the elements that it has should
+impose the least amount of _constrain_ on the structure.
+
+#box-code()[
+
+```agda
+
+_ᶜ : EType 𝓥 → EType 𝓥
+(a , is-reacting) ᶜ = a , is-emitting
+(a , is-emitting) ᶜ = a , is-reacting
+
+&-⋁r∈_ : &-Struct 𝓥 (𝓤 ⊔ 𝓥 ⁺) → &-Struct 𝓥 (𝓤 ⊔ 𝓥 ⁺)
+&-⋁r∈_ &pa
+ = (λ { (v , is-reacting) → < v > ⇔ₚ < ⋁r∈ &pa >
+      ; (v , is-emitting) → < &pa > (v , is-emitting)}) , ⋆
+
+
+s⋁r∈_ : Struct 𝓥 (𝓤 ⊔ 𝓥 ⁺) (𝓤 ⁺ ⊔ 𝓥 ⁺⁺) → Struct 𝓥 (𝓤 ⊔ 𝓥 ⁺) (𝓤 ⁺ ⊔ 𝓥 ⁺⁺)
+s⋁r∈_ a = (λ &v → Σ &a ꞉ Σ < a > , < &v > ⇔ₚ < &-⋁r∈ < &a > >) , ⋆
+
+```
+
+]
+
 /*
 ```agda
--- -- _ᶜ : BSet 𝓥 × 𝟚 → BSet 𝓥 × 𝟚
--- -- (a , ₀) ᶜ = a , ₁
--- -- (a , ₁) ᶜ = a , ₀
-
-
--- -- a→←a-& : (EType 𝓥) Pred (𝓤 ⊔ 𝓥 ⁺) → (EType 𝓥) Pred (𝓤 ⊔ 𝓥 ⁺)
--- -- a→←a-& &pa (v , ₀) = &pa (v , ₀)
--- -- -- If <BSet> is a proposition, then due to Propositional extensionality,
--- -- -- we have an equality (we are in different universes???)
--- -- a→←a-& &pa (v , ₁) = < v > ⇔ₚ λaΣ &pa
-
-
--- -- a→←a : <PSet> 𝓥 (𝓤 ⊔ 𝓥 ⁺) (𝓤 ⁺ ⊔ 𝓥 ⁺⁺) → <PSet> 𝓥 (𝓤 ⊔ 𝓥 ⁺) (𝓤 ⁺ ⊔ 𝓥 ⁺⁺)
--- -- a→←a a &v = Σ &a ꞉ Σ a , < &v > ⇔ₚ a→←a-& < < &a > >
 
 
 -- -- -- a choice function

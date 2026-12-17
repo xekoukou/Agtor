@@ -12,7 +12,7 @@ module Spec-Introduction where
 ```
 */
 
-= Introduction
+== Introduction
 
 In @compLev , we articulated what we need in order to specify communication between communities. It
 is my hope that we will be able to describe the physical environment with the same specification
@@ -53,7 +53,7 @@ react to.  This is in generall called *type safety*. In our model, we will have 
 toy blocks, because they are classified due to their type. The mailbox of an actor, is like the
 wooden shape shorter, because it only accepts the blocks with the correct shape.
 ]
-== A tail of three villages <villages>
+=== A tail of three villages <villages>
 
 Let us look at an example that might elucidate what we are trying to achieve.  Let us have three
 villages , Posseidonia, Ourania and Potnia, that want to communicate with each other, to express
@@ -294,7 +294,7 @@ What happens now?
   message. Here even though , we do not know the exact type of produce, we are certain that the
   message will be delivered.
 
-== A common Secret
+=== A common Secret
 
 #figure(
  diagram(
