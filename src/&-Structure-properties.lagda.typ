@@ -57,10 +57,10 @@ module &-Struct₂ {𝓥} {𝓦} = ΣPred₂ {C = &-has-prop 𝓥 𝓦} (λ s e 
 
 open &-Struct₂ public
 
-emitter-in : &-Struct 𝓥 𝓦 → _ ̇
+emitter-in : &-Struct 𝓥 𝓦 → 𝓤 ⊔ (𝓥 ⁺) ⊔ 𝓦 ̇
 emitter-in p = Σ v ꞉ _ , < p > (v , is-emitting)
 
-reactor-in : &-Struct 𝓥 𝓦 → _ ̇
+reactor-in : &-Struct 𝓥 𝓦 → 𝓤 ⊔ (𝓥 ⁺) ⊔ 𝓦 ̇
 reactor-in p = Σ v ꞉ _ , < p > (v , is-reacting)
 
 

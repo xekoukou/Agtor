@@ -3,7 +3,7 @@
 #show: init-color-my-agda
 
 
-== Message Predicates
+=== Message Predicates
 
 /*
 ```agda
