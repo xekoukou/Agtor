@@ -53,6 +53,9 @@ book: false,
     #include "&-Structure.lagda.typ"
     #include "Structure.lagda.typ"
   #include "Mom-Struct-Coupling.lagda.typ"
+    #include "Structural-Abstraction.lagda.typ"
+    #include "Structural-Complement.lagda.typ"
+  #include "Structural-Coupling.lagda.typ"
 
 #show: appendix
 

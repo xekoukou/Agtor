@@ -30,6 +30,8 @@ open import &-Structure-properties Data Secret
 open import Structure Data Secret
 open import Structure-properties Data Secret
 open import Mom-Struct-Coupling Data Secret
+open import Structural-Abstraction Data Secret
+open import Structural-Complement Data Secret
 
 open ΣPred
 ```
