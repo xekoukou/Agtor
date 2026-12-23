@@ -2,7 +2,7 @@
 
 #show: init-color-my-agda
 
-=== Structural Abstraction
+=== Structural Abstraction <str-abs>
 
 We have now defined the condition for two systems to be momentarily coupled. We saw that this
 depends on the structure of those systems. This is problematic, because any change inside one of the

@@ -1,7 +1,7 @@
 #import "@preview/color-my-agda:0.2.0": init-color-my-agda
 #import "./packages/fletcher/exports.typ" as fletcher: diagram, node, edge
 #import "@preview/marginalia:0.3.1" as marginalia: note, notefigure, wideblock
-#import "@preview/thmbox:0.3.0": thmbox-init , definition , proposition
+#import "@preview/thmbox:0.3.0": thmbox-init , definition , proposition , axiom
 
 
 
